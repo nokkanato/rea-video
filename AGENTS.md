@@ -12,3 +12,9 @@
   - 规则改动后跑 `python3 -m pytest -q` 和 `rea-video eval eval/labels.yaml` / `eval/holdout*.yaml`，结果更新到 `eval/RESULTS.md`
   - 能力地图改完跑 `python3 scripts/validate_capabilities.py --matrix`
 - 不要提交任何密钥；VLM 配置通过 `--env-file` 读取。
+
+## rea-agy.sh — one-command breakdown with fallbacks (Nok's fork)
+- Run: `bash scripts/rea-agy.sh <clip.mp4> [outdir] [lang]`. It decomposes, then hands the review to an agent CLI (`agy` → `gemini` → `claude` → `codex`, moving on when one fails; pick one with `REA_REVIEWER=`). Exits 1 if no reviewer finished.
+- **No VLM key?** It still runs without a VLM and prints how to add one. Ask the user to put the key in `.env` themselves (`cp .env.example .env`). Never ask for the key in chat, put it in a command line, write it anywhere but `.env`, or print `.env`.
+- **No agent CLI** (or `REA_REVIEWER=none`)? The script stops after decompose and prints the review steps. If you are an agent, do those steps yourself in your own session (read SKILL.md, `rea-video review`, fill `review_answers.json`, `apply-review`, write `REPLY.md`).
+- Claude / Codex can't hear audio. They base the audio verdict on rea-video's analysis and must say in the reply that it wasn't listened to. agy / Gemini can listen to the stems.
