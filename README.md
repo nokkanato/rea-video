@@ -7,7 +7,7 @@
 
 แกะวิดีโอทีละช็อต ว่าถ่ายจริง ทำด้วย AI หรือเขียนโค้ด แล้วบอกวิธีทำตาม
 
-[ภาษาไทย](#ภาษาไทย) | [English](#english)
+[ภาษาไทย](#ภาษาไทย) | [English](#english) | [中文](i18n/README_zh.md) | [日本語](i18n/README_ja.md) | [한국어](i18n/README_ko.md) | [Tiếng Việt](i18n/README_vi.md) | [Español](i18n/README_es.md) | [Português](i18n/README_pt.md) | [Français](i18n/README_fr.md) | [Deutsch](i18n/README_de.md) | [Русский](i18n/README_ru.md) | [Türkçe](i18n/README_tr.md) | [বাংলা](i18n/README_bn.md)
 
 <img src="docs/cases/demo.gif" width="440" alt="ซ้าย: คลิป TikTok ต้นฉบับที่ถ่ายด้วยมือถือ ขวา: คลิปที่ทำใหม่ด้วย AI โดยเปลี่ยนสินค้า">
 
@@ -38,6 +38,21 @@
 - **[VIDEO.md](https://videomd.github.io/videomd/)** ไว้ให้ AI อ่าน จัดเป็นชั้น ๆ ทำให้ AI อ่านเฉพาะส่วนที่คำถามต้องใช้และเปลือง token น้อยลง
 
 rea-video ไม่ได้เรนเดอร์วิดีโอให้ มันบอกว่าต้นฉบับทำมายังไงและควรทำตามด้วยวิธีไหน
+
+### ตัวอย่างจากงานจริงของเรา
+
+<table><tr>
+<td width="150" valign="top"><a href="docs/cases/gelato_shihtzu/report_en.md"><img src="docs/cases/gelato_shihtzu/storyboard.jpg" width="130" alt="สตอรีบอร์ดคลิปชิห์สุในตู้เจลาโต"></a></td>
+<td valign="top">
+<b>ชิห์สุในตู้เจลาโต</b> · 8 วินาที · แนวตั้ง 9:16 · 1 ช็อต<br>
+ผลตัดสิน: วิดีโอ AI 100% ความมั่นใจ 84% (เครื่องมือวัด + โมเดลอ่านภาพ + agent ตรวจทาน)<br>
+หลักฐานที่ใช้: ลายน้ำรูปดาวของ Gemini/Veo ที่มุมขวาล่างตลอดคลิป, ตัวหนังสือบนซองโคนเป็นอักษรมั่ว และที่ตักไอศกรีมตักพุงหมาออกมาเป็นลูกไอศกรีมแล้วกลายเป็นลูกหมา ซึ่งเป็นไปไม่ได้จริง<br>
+แผนทำตาม: เจนครั้งเดียวด้วยเฟรมแรกกับเฟรมสุดท้าย ไม่ต้องตัดต่อ เพลงประกอบ 99 BPM แนวเพลงคลัง<br>
+<a href="docs/cases/gelato_shihtzu/report_en.md">อ่านรายงานเต็ม</a> · <a href="https://www.instagram.com/reel/DeBKg82yj_s/">คลิปต้นฉบับ</a> (ของ @ozzutheshihtzu ไม่ได้อยู่ใน repo นี้)
+</td>
+</tr></table>
+
+ตัวอย่างชุดเดิมของผู้พัฒนาต้นฉบับ (คลิปผสม, 3D, โฆษณาสินค้า, MV, แกะกล่อง) อยู่ที่ [docs/en/cases.md](docs/en/cases.md)
 
 ### เริ่มใช้
 
@@ -117,9 +132,9 @@ cp .env.example .env
 - เพิ่ม [scripts/rea-agy.sh](scripts/rea-agy.sh): แกะคลิปแล้วส่งให้ agent ตรวจทานในคำสั่งเดียว พร้อมลำดับสำรองเมื่อ agent ตัวหนึ่งล้ม
 - รันได้โดยไม่ต้องมี key และไม่ต้องมี Gemini หรือ agy
 - เพิ่ม [.env.example](.env.example) และกติกาเรื่อง key ใน [AGENTS.md](AGENTS.md)
-- README นี้เขียนใหม่ เป็นภาษาไทยก่อนแล้วตามด้วยอังกฤษ
+- README นี้เขียนใหม่ เป็นภาษาไทยก่อนแล้วตามด้วยอังกฤษ และเพิ่มตัวอย่างจากงานของเราเอง
 
-README ภาษาอื่นใน `i18n/` เป็นของต้นฉบับ ลิงก์และคำสั่งติดตั้งในนั้นยังชี้ไปที่ repo ต้นฉบับ
+README ภาษาอื่นใน `i18n/` แปลจาก README นี้ และชี้มาที่ repo นี้
 
 ### เอกสาร
 
@@ -169,6 +184,21 @@ Each breakdown gives two outputs:
 - **[VIDEO.md](https://videomd.github.io/videomd/)** for your AI, laid out in levels so it reads only what a question needs and uses fewer tokens
 
 rea-video does not render a video. It tells you how the original was made and how to remake it.
+
+### An example from our own work
+
+<table><tr>
+<td width="150" valign="top"><a href="docs/cases/gelato_shihtzu/report_en.md"><img src="docs/cases/gelato_shihtzu/storyboard.jpg" width="130" alt="Storyboard of the Shih Tzu gelato clip"></a></td>
+<td valign="top">
+<b>Shih Tzu in a gelato freezer</b> · 8 s · vertical 9:16 · 1 shot<br>
+Verdict: 100% AI-generated video, 84% confidence (tool measurements + vision model + agent review)<br>
+Evidence: a Gemini/Veo sparkle watermark in the bottom-right corner through the whole clip, garbled text on the cone sleeve, and a scoop that lifts the dog's belly out as an ice-cream ball that turns into a puppy, which cannot happen in reality<br>
+Remake plan: one generation from a first and a last frame, no editing, with a 99 BPM library-style music bed<br>
+<a href="docs/cases/gelato_shihtzu/report_en.md">Full report</a> · <a href="https://www.instagram.com/reel/DeBKg82yj_s/">Original clip</a> (by @ozzutheshihtzu, not in this repo)
+</td>
+</tr></table>
+
+The original author's examples (mixed media, 3D, product promo, music video, unboxing) are in [docs/en/cases.md](docs/en/cases.md).
 
 ### Quick start
 
@@ -248,9 +278,9 @@ Videos downloaded from TikTok and similar platforms have been recompressed, whic
 - Adds [scripts/rea-agy.sh](scripts/rea-agy.sh): decompose plus agent review in one command, with a fallback order when an agent fails
 - Runs without any key, and without Gemini or agy
 - Adds [.env.example](.env.example) and key-handling rules in [AGENTS.md](AGENTS.md)
-- This README is rewritten, Thai first and English second
+- This README is rewritten, Thai first and English second, with an example from our own work
 
-The other READMEs in `i18n/` are the original author's; their links and install commands still point to the original repo.
+The other READMEs in `i18n/` are translations of this one and point to this repo.
 
 ### Docs
 
